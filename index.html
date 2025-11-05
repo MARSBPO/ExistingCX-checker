@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Massachusetts DEC ZIP Code Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 {
+      color: #004080;
+    }
+    input, button {
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      margin: 0.5rem;
+    }
+    #result {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #006600;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>Massachusetts DEC ZIP Code Checker</h1>
+  <p>Enter a ZIP code to find the corresponding town:</p>
+
+  <input type="text" id="zipInput" placeholder="Enter ZIP code (e.g. 02136)" maxlength="5" />
+  <button onclick="checkZip()">Check</button>
+
+  <div id="result"></div>
+
+  <footer>Made for GitHub Pages • 2025</footer>
+
+  <script>
+    const zipData = {
+      "02136": "Hyde Park",
+      "02134": "Allston",
+      "02215": "Boston",
+      "02135": "Brighton",
+      "02301": "Brockton",
+      "02302": "Brockton",
+      "02303": "Brockton",
+      "02304": "Brockton",
+      "02305": "Brockton",
+      "02150": "Chelsea",
+      "02121": "Dorchester",
+      "02122": "Dorchester",
+      "02125": "Dorchester",
+      "02124": "Dorchester CT",
+      "02128": "East Boston",
+      "02149": "Everett",
+      "02720": "Fall River",
+      "02721": "Fall River",
+      "02722": "Fall River",
+      "02723": "Fall River",
+      "02724": "Fall River",
+      "02115": "Fenway",
+      "01420": "Fitchburg",
+      "01701": "Framingham",
+      "01702": "Framingham",
+      "01703": "Framingham",
+      "01704": "Framingham",
+      "01705": "Framingham",
+      "01840": "Lawrence",
+      "01841": "Lawrence",
+      "01842": "Lawrence",
+      "01843": "Lawrence",
+      "01850": "Lowell",
+      "01851": "Lowell",
+      "01852": "Lowell",
+      "01853": "Lowell",
+      "01854": "Lowell",
+      "01901": "Lynn",
+      "01902": "Lynn",
+      "01903": "Lynn",
+      "01904": "Lynn",
+      "01905": "Lynn",
+      "01910": "Lynn",
+      "02148": "Malden",
+      "02126": "Mattapan",
+      "02120": "Mission Hill",
+      "02740": "New Bedford",
+      "02741": "New Bedford",
+      "02742": "New Bedford",
+      "02743": "New Bedford",
+      "02744": "New Bedford",
+      "02745": "New Bedford",
+      "02746": "New Bedford",
+      "02747": "New Bedford",
+      "01202": "Pittsfield",
+      "01203": "Pittsfield",
+      "02169": "Quincy",
+      "02170": "Quincy",
+      "02171": "Quincy",
+      "02269": "Quincy",
+      "02151": "Revere",
+      "02119": "Roxbury",
+      "01970": "Salem",
+      "01971": "Salem",
+      "01089": "Springfield",
+      "01090": "Springfield",
+      "01101": "Springfield",
+      "01102": "Springfield",
+      "01103": "Springfield",
+      "01104": "Springfield",
+      "01105": "Springfield",
+      "01106": "Springfield",
+      "01107": "Springfield",
+      "01108": "Springfield",
+      "01109": "Springfield",
+      "01110": "Springfield",
+      "01111": "Springfield",
+      "01118": "Springfield",
+      "01119": "Springfield",
+      "01129": "Springfield",
+      "01139": "Springfield",
+      "01144": "Springfield",
+      "01151": "Springfield",
+      "01152": "Springfield",
+      "01199": "Springfield",
+      "01138": "Springfield",
+      "01801": "Woburn",
+      "01813": "Woburn",
+      "01815": "Woburn",
+      "01888": "Woburn",
+      "01601": "Worcester",
+      "01602": "Worcester",
+      "01603": "Worcester",
+      "01604": "Worcester",
+      "01605": "Worcester",
+      "01606": "Worcester",
+      "01607": "Worcester",
+      "01608": "Worcester",
+      "01609": "Worcester",
+      "01610": "Worcester",
+      "01612": "Worcester",
+      "01613": "Worcester",
+      "01614": "Worcester",
+      "01615": "Worcester",
+      "01653": "Worcester",
+      "01655": "Worcester"
+    };
+
+    function checkZip() {
+      const zip = document.getElementById("zipInput").value.trim();
+      const resultDiv = document.getElementById("result");
+      if (zipData[zip]) {
+        resultDiv.textContent = `✅ ZIP ${zip} belongs to ${zipData[zip]}.`;
+      } else {
+        resultDiv.textContent = `❌ ZIP ${zip} not found in the DEC list.`;
+      }
+    }
+  </script>
+</body>
+</html>
